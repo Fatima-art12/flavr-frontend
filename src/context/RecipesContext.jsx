@@ -14,7 +14,9 @@ export function RecipesProvider({ children }) {
       .then((data) => {
         const recipesWithImages = data.map((recipe) => ({
           ...recipe,
-          image: imageMap[recipe.image] || `https://flavr-backend-production.up.railway.app/uploads/${recipe.image}`,
+          image: recipe.image.startsWith('http')
+            ? recipe.image
+            : imageMap[recipe.image] || `https://flavr-backend-production.up.railway.app/uploads/${recipe.image}`,
           time: `${recipe.time_minutes} min`,
           ingredients: recipe.ingredients.split(', '),
           steps: recipe.steps.split('. ').filter((s) => s.trim() !== ''),
