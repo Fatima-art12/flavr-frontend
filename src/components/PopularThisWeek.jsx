@@ -5,7 +5,7 @@ import { useRecipes } from '../context/RecipesContext'
 
 function PopularThisWeek() {
   const { recipes, loading } = useRecipes()
-  const popularRecipes = recipes.slice(6, 12)
+ const popularRecipes = recipes.filter((r) => r.is_popular)
 
   if (loading) return null
 

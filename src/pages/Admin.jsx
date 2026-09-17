@@ -12,7 +12,9 @@ const emptyForm = {
   steps: '',
   time_minutes: '',
   difficulty: 'Easy',
-  cuisine: ''
+  cuisine: '',
+  is_trending: false,
+  is_popular: false
 }
 
 function Admin() {
@@ -41,7 +43,8 @@ function Admin() {
   }
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
+    const { name, value, type, checked } = e.target
+    setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value })
   }
 
   const handleFileSelect = (e) => {
@@ -138,7 +141,9 @@ function Admin() {
       steps: Array.isArray(recipe.steps) ? recipe.steps.join('. ') : recipe.steps,
       time_minutes: recipe.time_minutes,
       difficulty: recipe.difficulty,
-      cuisine: recipe.cuisine
+      cuisine: recipe.cuisine,
+      is_trending: !!recipe.is_trending,
+      is_popular: !!recipe.is_popular
     })
     setEditingId(recipe.id)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -244,6 +249,28 @@ function Admin() {
               <option value="Drinks">Drinks</option>
             </select>
           </div>
+
+          <div className="admin-checkbox-row">
+            <label className="admin-checkbox-label">
+              <input
+                type="checkbox"
+                name="is_trending"
+                checked={formData.is_trending}
+                onChange={handleChange}
+              />
+              Show in Trending
+            </label>
+            <label className="admin-checkbox-label">
+              <input
+                type="checkbox"
+                name="is_popular"
+                checked={formData.is_popular}
+                onChange={handleChange}
+              />
+              Show in Popular This Week
+            </label>
+          </div>
+
           <div className="admin-form-buttons">
             <button type="submit" className="admin-btn-primary" disabled={saving}>
               {saving ? 'Saving...' : editingId ? 'Update Recipe' : 'Add Recipe'}

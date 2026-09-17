@@ -5,7 +5,7 @@ import { useRecipes } from '../context/RecipesContext'
 
 function TrendingRecipes() {
   const { recipes, loading } = useRecipes()
-  const trendingRecipes = recipes.slice(0, 6)
+ const trendingRecipes = recipes.filter((r) => r.is_trending)
 
   if (loading) return <p style={{ padding: '24px 40px' }}>Loading recipes...</p>
 

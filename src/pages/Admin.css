@@ -274,3 +274,23 @@
   margin-bottom: 20px;
   max-width: 700px;
 }
+.admin-checkbox-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.admin-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-checkbox-label input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
