@@ -46,7 +46,7 @@ function Settings() {
     if (!user || !user.profile_picture) return ''
     return user.profile_picture.startsWith('http')
       ? user.profile_picture
-      : `https://flavr-backend-production.up.railway.app/uploads/${user.profile_picture}`
+      : `https://flavrbackend-dchfid9s.back4.app/uploads/${user.profile_picture}`
   }
 
   return (

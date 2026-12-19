@@ -37,7 +37,7 @@ function Navbar() {
       <div className="navbar-profile" onClick={handleProfileClick}>
         {user && user.profile_picture ? (
           <img
-            src={user.profile_picture.startsWith('http') ? user.profile_picture : `https://flavr-backend-production.up.railway.app/uploads/${user.profile_picture}`}
+            src={user.profile_picture.startsWith('http') ? user.profile_picture : `https://flavrbackend-dchfid9s.back4.app/uploads/${user.profile_picture}`}
             alt="Profile"
             className="navbar-profile-img"
           />
